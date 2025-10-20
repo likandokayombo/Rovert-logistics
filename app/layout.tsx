@@ -1,40 +1,57 @@
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { ClerkProvider, SignedIn, SignedOut, RedirectToSignIn } from "@clerk/nextjs";
 import "./globals.css";
+
 import Navbar from "@/components/Navbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Load IBM Plex Mono fonts
+const IBMPlexMonoBold = localFont({
+  src: "./fonts/IBMPlexMono-Bold.ttf",
+  variable: "--font-imb-bold",
+  display: "swap",
+});
+const IBMPlexMonoMedium = localFont({
+  src: "./fonts/IBMPlexMono-Medium.ttf",
+  variable: "--font-imb-medium",
+  display: "swap",
+});
+const IBMPlexMonoRegular = localFont({
+  src: "./fonts/IBMPlexMono-Regular.ttf",
+  variable: "--font-imb-regular",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Combine all font variables
+const combinedFonts = `${IBMPlexMonoBold.variable} ${IBMPlexMonoMedium.variable} ${IBMPlexMonoRegular.variable}`;
 
 export const metadata: Metadata = {
-  title: "Rovert logistics",
-  description: " ",
+  title: "Rovert Logistics",
+  description: "Logistics dashboard",
   icons: {
-    icon: "/rovert.jpg", // place favicon.ico in public/
-    apple: "/apple-touch-icon.png", // optional for Apple devices
+    icon: "/rovert.jpg",
+    apple: "/apple-touch-icon.png",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Navbar />
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en" className={combinedFonts}>
+        <body className="antialiased">
+          {/* Only show content when user is signed in */}
+          <SignedIn>
+            <Navbar />
+            <main>{children}</main>
+          </SignedIn>
+
+          {/* Redirect to sign in if not signed in */}
+          <SignedOut>
+            <RedirectToSignIn />
+          </SignedOut>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

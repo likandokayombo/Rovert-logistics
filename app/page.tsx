@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
 import OrderTable from "@/components/OrderTable";
@@ -21,15 +21,9 @@ export default function Home() {
 
         {/* Hero / Dashboard header */}
         <div className="flex items-center gap-4 mb-6">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            width={50}
-            height={50}
-            className="rounded-full"
-          />
+          
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            Rovert Logistics Dashboard
+            Dashboard
           </h1>
         </div>
 

@@ -8,9 +8,9 @@ interface Order {
 }
 
 const orders: Order[] = [
-  { id: "ORD-001", customer: "John Doe", status: "Pending", date: "2025-10-18" },
-  { id: "ORD-002", customer: "Alice Smith", status: "Shipped", date: "2025-10-17" },
-  { id: "ORD-003", customer: "Bob Johnson", status: "Delivered", date: "2025-10-16" },
+  { id: "ORD-001", customer: "Lucy Kayombo", status: "Pending", date: "2025-10-18" },
+  { id: "ORD-002", customer: "Babra", status: "Shipped", date: "2025-10-17" },
+  { id: "ORD-003", customer: "Likando Kayombo", status: "Delivered", date: "2025-10-16" },
 ];
 
 export default function OrderTable() {
