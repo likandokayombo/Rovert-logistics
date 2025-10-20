@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rovert logistics",
   description: " ",
+  icons: {
+    icon: "/rovert.jpg", // place favicon.ico in public/
+    apple: "/apple-touch-icon.png", // optional for Apple devices
+  },
 };
 
 export default function RootLayout({
