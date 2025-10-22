@@ -35,7 +35,7 @@ export default function Sidebar() {
           className="rounded-md"
         />
         {/* Show brand name on all screen sizes inside mobile sidebar */}
-        <h1 className="text-xm font-bold text-gray-900 dark:text-white truncate">
+        <h1 className="text-sm font-bold text-gray-900 dark:text-white truncate">
           Rovert Logistics
         </h1>
       </div>

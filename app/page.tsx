@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 import Sidebar from "@/components/Sidebar";
-import Navbar from "@/components/Navbar";
+
 import OrderTable from "@/components/OrderTable";
 import OrdersLineChart from "@/components/Charts/OrdersLineChart";
 import OrdersBarChart from "@/components/Charts/OrdersBarChart";
@@ -58,7 +58,7 @@ export default function Home() {
 
       {/* Main content */}
       <div className="flex-1 p-6 md:pl-0">
-        <Navbar />
+        
 
         <div className="flex items-center gap-4 mb-6 mt-10 md:mt-0">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
