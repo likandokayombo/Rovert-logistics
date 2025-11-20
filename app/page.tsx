@@ -49,27 +49,32 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Main content */}
-      <main className="flex-1 p-4 sm:p-6 md:pl-0 max-w-full overflow-x-hidden">
+      <main className="flex-1 p-4 sm:p-6 max-w-full overflow-x-hidden">
 
-        <div className="flex items-center gap-4 mb-6 mt-10 md:mt-0 justify-center md:justify-start">
+        {/* Title */}
+        <div className="flex items-center gap-4 mb-10 mt-12 justify-center md:justify-start">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
         </div>
 
-        {/* Charts */}
-        <div className="flex flex-col md:flex-row md:gap-6 mb-6 w-full">
-          <div className="w-full md:w-1/2">
+        {/* 📊 ONE Full-Width Chart on Desktop */}
+        <div className="mb-12 w-full">
+          <div className="block md:hidden"> {/* Mobile: stacked charts */}
             <ChartAreaInteractive />
-             <ChartLineInteractive />
+            <div className="mt-6">
+              <ChartLineInteractive />
+            </div>
           </div>
-          
-          <div className="w-full md:w-1/2 mt-6 md:mt-0">
-            {/* Optional second chart */}
+
+          <div className="hidden md:block w-full"> {/* Desktop: single full chart */}
             <ChartAreaInteractive />
+          </div>
+           <div className="rounded-xl hidden md:block w-full mt-20"> {/* Desktop: single full chart */}
+            <ChartLineInteractive />
           </div>
         </div>
 
         {/* Orders Table */}
-        <div className="w-full max-w-[1000px] mx-auto">
+        <div className="w-full max-w-[1000px] mx-auto mb-20">
           <OrderTable />
         </div>
 

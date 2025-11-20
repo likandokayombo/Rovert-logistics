@@ -121,6 +121,12 @@
   }
 }
 
+/* Custom radius for rounded-xl */
+.rounded-xl {
+  border-radius: 5px; /* change to whatever amount you want */
+}
+
+
 html, body {
   overflow-x: hidden;
   width: 100%;
