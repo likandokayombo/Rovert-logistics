@@ -121,6 +121,13 @@
   }
 }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+
 /* Default site font */
 body {
   font-family: var(--font-imb-regular);

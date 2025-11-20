@@ -1,7 +1,5 @@
-
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { ClerkProvider, SignedIn, SignedOut, RedirectToSignIn } from "@clerk/nextjs";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
@@ -37,21 +35,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider>
-      <html lang="en" className={combinedFonts}>
-        <body className="antialiased">
-          {/* Only show content when user is signed in */}
-          <SignedIn>
-            <Navbar />
-            <main>{children}</main>
-          </SignedIn>
-
-          {/* Redirect to sign in if not signed in */}
-          <SignedOut>
-            <RedirectToSignIn />
-          </SignedOut>
-        </body>
-      </html>
-    </ClerkProvider>
+    <html lang="en" className={combinedFonts}>
+      <body className="antialiased">
+        <Navbar />
+        <main>{children}</main>
+      </body>
+    </html>
   );
 }
